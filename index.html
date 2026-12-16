@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تكليف تقييم قواعد البيانات للمبتدئين | SQL</title>
+  <title>تكليف تقييم قواعد البيانات | SQL</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/sql-wasm.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,17 +20,6 @@
       direction: ltr;
       text-align: left;
     }
-    .tab-active {
-      background-color: #0f172a;
-      color: #ffffff;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -40,7 +29,7 @@
 
   <!-- Header -->
   <header class="bg-slate-900 text-white shadow-md sticky top-0 z-40">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 font-bold text-sm">
           SQL
@@ -55,171 +44,169 @@
           جاري تحميل محرك SQL...
         </div>
         <div id="timer-badge" class="px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 font-mono font-bold text-emerald-300">
-          15:00
+          30:00
         </div>
-      </div>
-    </div>
-
-    <!-- Navigation Tabs -->
-    <div class="bg-slate-800/80 border-t border-slate-700">
-      <div class="max-w-5xl mx-auto px-4 flex gap-1 overflow-x-auto no-scrollbar py-1.5">
-        <button id="nav-lab" type="button" class="tab-btn tab-active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
-          معمل التنفيذ والتقييم
-        </button>
-        <button id="nav-report" type="button" class="tab-btn text-slate-300 hover:text-white px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
-          تقرير التسليم والدرجة
-        </button>
-        <button id="nav-instructor" type="button" class="tab-btn text-slate-300 hover:text-white px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
-          لوحة المحاضر (إعدادات الربط)
-        </button>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-4 space-y-4">
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-4 py-5">
 
-    <!-- Anti-AI Status Strip -->
-    <section class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex flex-wrap items-center gap-3">
-        <span class="inline-flex items-center gap-1.5 text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-full font-semibold">
-          <span>🚫</span> اللصق معطّل داخل المحرر
-        </span>
-        <span class="inline-flex items-center gap-1.5 text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full font-semibold">
-          <span>👁️</span> مرات مغادرة الصفحة: <strong id="tab-switch-count" class="font-mono">0</strong>
-        </span>
+    <!-- SCREEN 1: INTRO / REGISTRATION -->
+    <section id="screen-intro" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5 max-w-xl mx-auto mt-2">
+      <div class="text-center space-y-1.5 border-b border-slate-100 pb-4">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-slate-900 text-emerald-400 font-bold text-lg mb-1">
+          SQL
+        </div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">تسجيل بيانات الطالب لبدء التكليف</h2>
+        <p class="text-xs sm:text-sm text-slate-500">مدة الاختبار 30 دقيقة، ويتكوّن من 5 أسئلة متتالية تُنفّذ مباشرة</p>
       </div>
-      <div class="text-slate-600 font-semibold">
-        الدرجة الحالية: <span id="live-score-badge" class="text-emerald-700 font-bold text-sm">0 / 10</span>
+
+      <div class="space-y-4">
+        <div>
+          <label for="student-name" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">اسم الطالب رباعي باللغة العربية</label>
+          <input id="student-name" type="text" placeholder="مثال: أحمد محمد علي حسن" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div>
+          <label for="student-id" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">الرقم القومي (14 رقم)</label>
+          <input id="student-id" type="text" inputmode="numeric" maxlength="14" placeholder="مثال: 30101012400142" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">المجموعة</label>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" data-group="1" class="group-btn py-2.5 rounded-xl border-2 border-slate-900 bg-slate-900 text-white font-bold text-sm transition">
+              المجموعة 1
+            </button>
+            <button type="button" data-group="2" class="group-btn py-2.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-400 font-bold text-sm transition">
+              المجموعة 2
+            </button>
+            <button type="button" data-group="3" class="group-btn py-2.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-400 font-bold text-sm transition">
+              المجموعة 3
+            </button>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
+          <strong>تنبيهات مهمة:</strong> اللصق معطّل داخل محرر الأكواد، كما يتم احتساب مرات مغادرة الصفحة. تأكد من تشغيل كل أمر والتأكد من نتيجته قبل الانتقال للسؤال التالي.
+        </div>
+
+        <button id="start-exam-btn" type="button" class="w-full min-h-[50px] bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base rounded-xl px-5 py-3 shadow-sm transition">
+          بدء الاختبار الآن (30 دقيقة)
+        </button>
       </div>
     </section>
 
-    <!-- VIEW 1: LAB & TASKS -->
-    <div id="view-lab" class="space-y-4">
+    <!-- SCREEN 2: SEQUENTIAL EXAM -->
+    <section id="screen-exam" class="hidden space-y-4">
 
-      <!-- Student Identity Card -->
-      <section class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 class="text-sm sm:text-base font-bold text-slate-800">1. بيانات الطالب (لتخصيص الأسئلة تلقائياً)</h2>
-          <span class="text-[11px] text-slate-500">تتغير القيم المطلوبة بناءً على آخر رقمين من الرقم القومي</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label for="student-name" class="block text-xs font-semibold text-slate-700 mb-1">اسم الطالب رباعي باللغة العربية</label>
-            <input id="student-name" type="text" value="أحمد محمد علي حسن" placeholder="اكتب اسمك رباعي باللغة العربية" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-          </div>
-          <div>
-            <label for="student-id" class="block text-xs font-semibold text-slate-700 mb-1">الرقم القومي (14 رقم)</label>
-            <input id="student-id" type="text" inputmode="numeric" maxlength="14" value="30101012400142" placeholder="مثال: 30101012400142" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-          </div>
-          <div class="flex items-end gap-2">
-            <button id="apply-identity-btn" type="button" class="flex-1 min-h-[42px] bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm rounded-lg px-3 py-2 transition">
-              تحديث المهام برقمي
-            </button>
-            <button id="randomize-task-btn" type="button" title="تبديل نموذج التكليف عشوائياً" class="min-h-[42px] bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold text-xs rounded-lg px-3 py-2 transition whitespace-nowrap">
-              🎲 تغيير السؤال
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Personalized Tasks Accordion / Checklist -->
-      <section class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <!-- Anti-AI & Progress Strip -->
+      <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-sm sm:text-base font-bold text-slate-800">2. المهام المطلوبة (<span id="target-table-badge" class="font-mono text-emerald-700">Products_42</span>)</h2>
-            <span id="scenario-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">نموذج 1</span>
+            <span id="exam-student-badge" class="font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-full"></span>
+            <span id="scenario-badge" class="font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full"></span>
           </div>
-          <span class="text-xs text-slate-500">نفّذ كل أمر بالترتيب ثم اضغط "تصحيح وحساب الدرجة"</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-full font-semibold">🚫 اللصق معطّل</span>
+            <span class="text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full font-semibold">
+              👁️ مغادرة الصفحة: <strong id="tab-switch-count" class="font-mono">0</strong>
+            </span>
+          </div>
         </div>
 
-        <div id="tasks-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm">
-          <!-- Populated dynamically by JS -->
+        <!-- Progress Bar -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+            <span id="step-counter">السؤال 1 من 5</span>
+            <span id="target-table-badge" class="font-mono text-emerald-700"></span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 20%;"></div>
+          </div>
         </div>
-      </section>
+      </div>
 
-      <!-- SQL Editor + Mobile Helper Bar -->
-      <section class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
+      <!-- Current Question Card -->
+      <div class="bg-white rounded-xl border-2 border-indigo-100 p-4 shadow-sm space-y-2">
+        <div class="flex items-center justify-between">
+          <h2 id="question-title" class="text-sm sm:text-base font-extrabold text-slate-900"></h2>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">درجتان</span>
+        </div>
+        <p id="question-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+        <div id="schema-ref-bar" class="hidden mt-2 p-2.5 rounded-lg bg-slate-100 border border-slate-200 text-xs flex flex-wrap items-center gap-3">
+          <span><strong>اسم الجدول:</strong> <code id="ref-table-name" class="code-font text-emerald-700 font-bold"></code></span>
+          <span><strong>الأعمدة:</strong> <code id="ref-cols-list" class="code-font text-indigo-700 font-bold"></code></span>
+        </div>
+      </div>
+
+      <!-- SQL Editor & Mobile Helper Bar -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-sm sm:text-base font-bold text-slate-800">3. محرر أوامر SQL</h2>
-          <div class="flex items-center gap-2">
-            <button id="reset-db-btn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-semibold transition">
-              إعادة ضبط القاعدة
-            </button>
-            <button id="clear-editor-btn" type="button" class="px-3 py-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-semibold transition">
-              مسح النص
-            </button>
-          </div>
+          <span class="text-xs sm:text-sm font-bold text-slate-800">محرر أمر SQL للخطوة الحالية</span>
+          <button id="clear-editor-btn" type="button" class="px-3 py-1 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-semibold transition">
+            مسح النص
+          </button>
         </div>
 
         <!-- Mobile Quick Keyword Bar -->
-        <div>
-          <p class="text-[11px] text-slate-500 mb-1.5">أزرار مساعدة للكتابة السريعة على الموبايل:</p>
-          <div id="keyword-bar" class="flex flex-wrap gap-1.5">
-            <!-- Buttons injected by JS -->
-          </div>
-        </div>
+        <div id="keyword-bar" class="flex flex-wrap gap-1.5"></div>
 
-        <!-- Editor Textarea (Paste Disabled) -->
-        <div class="relative">
-          <textarea id="sql-editor" rows="9" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
-            placeholder="اكتب أوامر SQL هنا... (اللصق معطّل)"
-            class="code-font w-full p-3.5 rounded-xl bg-slate-900 text-emerald-300 border border-slate-700 text-xs sm:text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-y"></textarea>
-        </div>
+        <!-- Paste-Disabled Editor -->
+        <textarea id="sql-editor" rows="7" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
+          placeholder="اكتب أمر SQL المطلوب لهذه الخطوة فقط..."
+          class="code-font w-full p-3.5 rounded-xl bg-slate-900 text-emerald-300 border border-slate-700 text-xs sm:text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-y"></textarea>
 
         <!-- Action Buttons -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <button id="run-sql-btn" type="button" class="min-h-[46px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl px-4 py-2.5 shadow-sm transition flex items-center justify-center gap-2">
-            <span>▶</span> تشغيل الأمر
+            <span>▶</span> تشغيل وتجربة الأمر
           </button>
-          <button id="grade-btn" type="button" class="min-h-[46px] bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl px-4 py-2.5 shadow-sm transition flex items-center justify-center gap-2">
-            <span>✓</span> تصحيح وحساب الدرجة
-          </button>
-          <button id="finish-btn" type="button" class="min-h-[46px] bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-xl px-4 py-2.5 shadow-sm transition flex items-center justify-center gap-2">
-            <span>📤</span> إنهاء وعرض تقرير التسليم
+          <button id="next-step-btn" type="button" class="min-h-[46px] bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-xl px-4 py-2.5 shadow-sm transition flex items-center justify-center gap-2">
+            <span id="next-btn-label">اعتماد والانتقال للسؤال التالي ⬅</span>
           </button>
         </div>
-      </section>
+      </div>
 
-      <!-- Execution Output & Live Table Preview -->
-      <section class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-sm sm:text-base font-bold text-slate-800">4. مخرجات التنفيذ ونتائج التصحيح</h2>
-          <span id="exec-meta" class="text-xs text-slate-500">في انتظار التشغيل...</span>
+      <!-- Live Execution Output -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-800">نتيجة التنفيذ</h3>
+          <span id="exec-meta" class="text-[11px] text-slate-500">اضغط «تشغيل وتجربة الأمر» لمعاينة النتيجة</span>
         </div>
-
-        <div id="error-box" class="hidden p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm code-font"></div>
-
+        <div id="error-box" class="hidden p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs code-font"></div>
         <div id="results-container" class="overflow-x-auto">
-          <div class="text-xs text-slate-500 py-6 text-center bg-slate-50 rounded-lg border border-dashed border-slate-300">
-            ستظهر هنا الجداول الناتجة عن أوامر SELECT أو رسالة نجاح تنفيذ CREATE / INSERT / UPDATE / DELETE.
+          <div class="text-xs text-slate-500 py-5 text-center bg-slate-50 rounded-lg border border-dashed border-slate-300">
+            ستظهر هنا نتيجة تنفيذ الأمر أو أي رسالة خطأ لتصحيحها قبل الانتقال.
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Auto-Grader Breakdown -->
-        <div id="grading-breakdown" class="hidden pt-2 border-t border-slate-200 space-y-2">
-          <h3 class="text-xs sm:text-sm font-bold text-slate-800">تفاصيل التصحيح التلقائي:</h3>
-          <div id="grading-items" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
-        </div>
-      </section>
-    </div>
+    <!-- SCREEN 3: FINAL RESULT -->
+    <section id="screen-result" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
 
-    <!-- VIEW 2: SUBMISSION REPORT -->
-    <div id="view-report" class="hidden space-y-4">
-      <section class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
-          <div>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900">تقرير تسليم الطالب (<span id="rep-scenario">نموذج 1</span>)</h2>
-            <p class="text-xs text-slate-500">جاهز للنسخ في نموذج التسليم أو الإرسال المباشر للمحاضر</p>
+        <!-- Sent Confirmation Banner -->
+        <div id="submission-banner" class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-lg">✓</div>
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold">تم إنهاء الاختبار وإرسال النتيجة للدكتور</h2>
+              <p id="submission-subtext" class="text-xs text-emerald-800">تم حفظ إجاباتك ودرجتك النهائية بنجاح.</p>
+            </div>
           </div>
           <div class="text-left">
-            <div class="text-xs text-slate-500">الدرجة النهائية</div>
-            <div id="report-score" class="text-2xl font-extrabold text-emerald-600">0 / 10</div>
+            <div class="text-xs text-emerald-800 font-semibold">الدرجة النهائية</div>
+            <div id="final-score" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0 / 10</div>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+        <!-- Student Summary Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 col-span-2 sm:col-span-2">
             <div class="text-slate-500">الاسم رباعي</div>
             <div id="rep-name" class="font-bold text-slate-800 mt-0.5">—</div>
           </div>
@@ -228,69 +215,38 @@
             <div id="rep-id" class="font-bold font-mono text-slate-800 mt-0.5">—</div>
           </div>
           <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-            <div class="text-slate-500">مغادرة الصفحة</div>
-            <div id="rep-switches" class="font-bold font-mono text-amber-700 mt-0.5">0</div>
+            <div class="text-slate-500">المجموعة</div>
+            <div id="rep-group" class="font-bold text-slate-800 mt-0.5">—</div>
           </div>
           <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-            <div class="text-slate-500">الوقت المستغرق</div>
-            <div id="rep-time" class="font-bold font-mono text-slate-800 mt-0.5">00:00</div>
+            <div class="text-slate-500">الوقت / المغادرة</div>
+            <div id="rep-meta" class="font-bold font-mono text-slate-800 mt-0.5">00:00 / 0</div>
           </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">الكود النهائي المعتمد:</label>
-          <pre id="rep-code" class="code-font p-3.5 rounded-xl bg-slate-900 text-emerald-300 text-xs overflow-x-auto max-h-60"></pre>
+        <!-- Per-Question Breakdown -->
+        <div class="space-y-2">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-800">تفصيل الدرجات لكل سؤال:</h3>
+          <div id="grading-items" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
         </div>
 
-        <div class="flex flex-wrap gap-2.5">
+        <!-- Combined Submitted Code -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">الأكواد التي قمت بكتابتها:</label>
+          <pre id="rep-code" class="code-font p-3.5 rounded-xl bg-slate-900 text-emerald-300 text-xs overflow-x-auto max-h-56"></pre>
+        </div>
+
+        <!-- Fallback Copy / Download -->
+        <div class="flex flex-wrap gap-2.5 pt-1">
           <button id="copy-report-btn" type="button" class="min-h-[42px] bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition">
-            📋 نسخ التقرير كاملاً
+            📋 نسخ نسخة من التقرير
           </button>
           <button id="download-report-btn" type="button" class="min-h-[42px] bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition">
-            ⬇ تحميل ملف التقرير (.txt)
-          </button>
-          <button id="send-sheets-btn" type="button" class="min-h-[42px] bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition">
-            ☁ إرسال إلى Google Sheets (إن وُجد رابط)
+            ⬇ تحميل التقرير (.txt)
           </button>
         </div>
-      </section>
-    </div>
-
-    <!-- VIEW 3: INSTRUCTOR SETTINGS -->
-    <div id="view-instructor" class="hidden space-y-4">
-      <section class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
-        <h2 class="text-base sm:text-lg font-bold text-slate-900">لوحة إعدادات المحاضر</h2>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          يختار الموقع تلقائياً نموذج تكليف عشوائي من بين <strong>4 نماذج مختلفة</strong> لكل طالب مع ربط القيم بآخر رقمين من الرقم القومي. لحفظ درجات الطلاب تلقائياً دون خادم مدفوع، أنشئ Google Sheet وأضف رابط <strong>Google Apps Script Web App</strong> أدناه.
-        </p>
-
-        <div class="space-y-2">
-          <label for="webhook-url" class="block text-xs font-bold text-slate-700">رابط Google Apps Script (اختياري):</label>
-          <input id="webhook-url" type="url" placeholder="https://script.google.com/macros/s/XXXX/exec" class="code-font w-full px-3 py-2.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <div class="flex flex-wrap gap-2 pt-1">
-            <button id="save-webhook-btn" type="button" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
-              حفظ الرابط في الجلسة
-            </button>
-            <button id="reset-timer-btn" type="button" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold px-4 py-2 rounded-lg transition">
-              إعادة ضبط المؤقت (15:00)
-            </button>
-            <button id="load-sample-solution-btn" type="button" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-semibold px-4 py-2 rounded-lg transition">
-              تجربة الحل النموذجي (للمحاضر)
-            </button>
-          </div>
-        </div>
-
-        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-          <h3 class="text-xs font-bold text-slate-800">كود Google Apps Script الجاهز للاستقبال في الشيت:</h3>
-          <pre class="code-font text-[11px] bg-slate-900 text-slate-200 p-3 rounded-lg overflow-x-auto">function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var data = JSON.parse(e.postData.contents);
-  sheet.appendRow([new Date(), data.nationalId, data.studentName, data.scenario, data.score, data.tabSwitches, data.elapsed, data.sqlCode]);
-  return ContentService.createTextOutput(JSON.stringify({status: "ok"})).setMimeType(ContentService.MimeType.JSON);
-}</pre>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
   </main>
 
@@ -308,15 +264,10 @@
         val2: 250,
         val3: 80,
         metricCol: 'price',
-        insertDesc: (v1, v2, v3) => `أدخل 3 صفوف (id = 1, 2, 3). اجعل الصف الأول (<code class="code-font">id=1</code>) بسعر <strong class="font-mono text-indigo-700">${v1}</strong>، والصف الثاني (<code class="code-font">id=2</code>) بسعر <strong class="font-mono">${v2}</strong>، والصف الثالث (<code class="code-font">id=3</code>) بسعر <strong class="font-mono">${v3}</strong>.`,
+        insertDesc: (v1, v2, v3, tbl) => `أدخل 3 صفوف في جدول <code class="code-font">${tbl}</code>: الصف الأول (<code class="code-font">1, 'Laptop', ${v1}, 10</code>)، والثاني (<code class="code-font">2, 'Keyboard', ${v2}, 5</code>)، والثالث (<code class="code-font">3, 'Mouse', ${v3}, 12</code>) — أو أي اسم منتج آخر من اختيارك لعمود <code class="code-font">name</code>.`,
         updateDesc: (uv1) => `عدّل سعر الصف رقم <code class="code-font">id = 1</code> ليصبح <strong class="font-mono text-indigo-700">${uv1}</strong> باستخدام شرط <code class="code-font">WHERE</code>.`,
         deleteDesc: () => `احذف الصف رقم <code class="code-font">id = 3</code> فقط من الجدول باستخدام <code class="code-font">WHERE</code>.`,
-        selectDesc: (tbl) => `اكتب جملة <code class="code-font">SELECT * FROM ${tbl} ORDER BY price DESC;</code> لعرض الصفين المتبقيين مرتبين من الأعلى سعراً.`,
-        sampleRows: (name, v1, v2, v3) => [
-          `(1, '${name}', ${v1}, 10)`,
-          `(2, 'Keyboard', ${v2}, 5)`,
-          `(3, 'Mouse', ${v3}, 12)`
-        ]
+        selectDesc: (tbl) => `اكتب جملة <code class="code-font">SELECT * FROM ${tbl} ORDER BY price DESC;</code> لعرض الصفين المتبقيين مرتبين من الأعلى سعراً.`
       },
       {
         id: 2,
@@ -329,15 +280,10 @@
         val2: 92,
         val3: 45,
         metricCol: 'score',
-        insertDesc: (v1, v2, v3) => `أدخل 3 طلاب (id = 1, 2, 3). اجعل الطالب الأول (<code class="code-font">id=1</code>) بدرجة <strong class="font-mono text-indigo-700">${v1}</strong>، والثاني (<code class="code-font">id=2</code>) بدرجة <strong class="font-mono">${v2}</strong>، والثالث (<code class="code-font">id=3</code>) بدرجة <strong class="font-mono">${v3}</strong>.`,
+        insertDesc: (v1, v2, v3, tbl) => `أدخل 3 طلاب في جدول <code class="code-font">${tbl}</code>: الأول (<code class="code-font">1, 'Ahmed', ${v1}, 2</code>)، والثاني (<code class="code-font">2, 'Sara', ${v2}, 2</code>)، والثالث (<code class="code-font">3, 'Omar', ${v3}, 1</code>) — أو أي اسم طالب لعمود <code class="code-font">full_name</code>.`,
         updateDesc: (uv1) => `عدّل درجة الطالب رقم <code class="code-font">id = 1</code> لتصبح <strong class="font-mono text-indigo-700">${uv1}</strong> باستخدام شرط <code class="code-font">WHERE</code>.`,
         deleteDesc: () => `احذف سجل الطالب رقم <code class="code-font">id = 3</code> فقط من الجدول باستخدام <code class="code-font">WHERE</code>.`,
-        selectDesc: (tbl) => `اكتب جملة <code class="code-font">SELECT * FROM ${tbl} ORDER BY score DESC;</code> لعرض الطالبين المتبقيين مرتبين من الأعلى درجة.`,
-        sampleRows: (name, v1, v2, v3) => [
-          `(1, '${name}', ${v1}, 2)`,
-          `(2, 'Sara Ali', ${v2}, 2)`,
-          `(3, 'Omar Adel', ${v3}, 1)`
-        ]
+        selectDesc: (tbl) => `اكتب جملة <code class="code-font">SELECT * FROM ${tbl} ORDER BY score DESC;</code> لعرض الطالبين المتبقيين مرتبين من الأعلى درجة.`
       },
       {
         id: 3,
@@ -350,15 +296,10 @@
         val2: 400,
         val3: 150,
         metricCol: 'fee',
-        insertDesc: (v1, v2, v3) => `أدخل 3 مرضى (id = 1, 2, 3). اجعل المريض الأول (<code class="code-font">id=1</code>) برسوم كشف <strong class="font-mono text-indigo-700">${v1}</strong>، والثاني (<code class="code-font">id=2</code>) برسوم <strong class="font-mono">${v2}</strong>، والثالث (<code class="code-font">id=3</code>) برسوم <strong class="font-mono">${v3}</strong>.`,
+        insertDesc: (v1, v2, v3, tbl) => `أدخل 3 مرضى في جدول <code class="code-font">${tbl}</code>: الأول (<code class="code-font">1, 'Ali', ${v1}, 25</code>)، والثاني (<code class="code-font">2, 'Mona', ${v2}, 32</code>)، والثالث (<code class="code-font">3, 'Khaled', ${v3}, 19</code>) — أو أي اسم مريض لعمود <code class="code-font">patient_name</code>.`,
         updateDesc: (uv1) => `عدّل رسوم الكشف للمريض رقم <code class="code-font">id = 1</code> لتصبح <strong class="font-mono text-indigo-700">${uv1}</strong> باستخدام شرط <code class="code-font">WHERE</code>.`,
         deleteDesc: () => `احذف سجل المريض رقم <code class="code-font">id = 3</code> فقط من الجدول باستخدام <code class="code-font">WHERE</code>.`,
-        selectDesc: (tbl) => `اكتب جملة <code class="code-font">SELECT * FROM ${tbl} ORDER BY fee DESC;</code> لعرض المريضين المتبقيين مرتبين من الأعلى رسوماً.`,
-        sampleRows: (name, v1, v2, v3) => [
-          `(1, '${name}', ${v1}, 25)`,
-          `(2, 'Mona Hassan', ${v2}, 32)`,
-          `(3, 'Khaled Nour', ${v3}, 19)`
-        ]
+        selectDesc: (tbl) => `اكتب جملة <code class="code-font">SELECT * FROM ${tbl} ORDER BY fee DESC;</code> لعرض المريضين المتبقيين مرتبين من الأعلى رسوماً.`
       },
       {
         id: 4,
@@ -371,15 +312,10 @@
         val2: 320,
         val3: 95,
         metricCol: 'pages',
-        insertDesc: (v1, v2, v3) => `أدخل 3 كتب (id = 1, 2, 3). اجعل الكتاب الأول (<code class="code-font">id=1</code>) بعدد صفحات <strong class="font-mono text-indigo-700">${v1}</strong>، والثاني (<code class="code-font">id=2</code>) بعدد <strong class="font-mono">${v2}</strong>، والثالث (<code class="code-font">id=3</code>) بعدد <strong class="font-mono">${v3}</strong>.`,
+        insertDesc: (v1, v2, v3, tbl) => `أدخل 3 كتب في جدول <code class="code-font">${tbl}</code>: الأول (<code class="code-font">1, 'Database', ${v1}, 3</code>)، والثاني (<code class="code-font">2, 'SQL Guide', ${v2}, 5</code>)، والثالث (<code class="code-font">3, 'Networks', ${v3}, 2</code>) — أو أي عنوان كتاب لعمود <code class="code-font">title</code>.`,
         updateDesc: (uv1) => `عدّل عدد صفحات الكتاب رقم <code class="code-font">id = 1</code> ليصبح <strong class="font-mono text-indigo-700">${uv1}</strong> باستخدام شرط <code class="code-font">WHERE</code>.`,
         deleteDesc: () => `احذف الكتاب رقم <code class="code-font">id = 3</code> فقط من الجدول باستخدام <code class="code-font">WHERE</code>.`,
-        selectDesc: (tbl) => `اكتب جملة <code class="code-font">SELECT * FROM ${tbl} ORDER BY pages DESC;</code> لعرض الكتابين المتبقيين مرتبين من الأكثر صفحات.`,
-        sampleRows: (name, v1, v2, v3) => [
-          `(1, '${name}', ${v1}, 3)`,
-          `(2, 'Database Intro', ${v2}, 5)`,
-          `(3, 'SQL Guide', ${v3}, 2)`
-        ]
+        selectDesc: (tbl) => `اكتب جملة <code class="code-font">SELECT * FROM ${tbl} ORDER BY pages DESC;</code> لعرض الكتابين المتبقيين مرتبين من الأكثر صفحات.`
       }
     ];
 
@@ -387,22 +323,26 @@
     const state = {
       SQL: null,
       db: null,
+      examStarted: false,
+      examFinished: false,
       scenarioIndex: Math.floor(Math.random() * ASSIGNMENT_BANK.length),
-      studentName: 'أحمد محمد علي حسن',
-      nationalId: '30101012400142',
+      studentName: '',
+      nationalId: '',
+      group: '1',
       suffix: '42',
-      numSuffix: 42,
       val1: 142,
       updatedVal1: 192,
+      currentStep: 0, // 0..4
+      stepCodes: ['', '', '', '', ''],
+      stepResults: [null, null, null, null, null],
+      lastSelectRows: [],
       tabSwitches: 0,
       pasteAttempts: 0,
-      secondsLeft: 15 * 60,
+      secondsLeft: 30 * 60,
       elapsedSeconds: 0,
       timerInterval: null,
       score: 0,
-      lastGradingDetails: [],
-      lastSelectRows: [],
-      webhookUrl: ''
+      webhookUrl: 'https://script.google.com/macros/s/AKfycbxLzW17hZrNUozmKKc0wEryQ3xqcwDRH_QS4OSiy3SnQ2EfHQJ0mDwH-GF73X3MeskK/exec'
     };
 
     const QUICK_KEYWORDS = [
@@ -415,7 +355,11 @@
       return ASSIGNMENT_BANK[state.scenarioIndex];
     }
 
-    // ===== Utility: Toast Notification =====
+    function getTargetTableName() {
+      return `${getScenario().tablePrefix}_${state.suffix}`;
+    }
+
+    // ===== Toast Notification =====
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
       const colors = {
@@ -434,79 +378,11 @@
       }, 3000);
     }
 
-    // ===== Compute Personalized Parameters from National ID =====
-    function computeStudentParams() {
-      const nameInput = document.getElementById('student-name').value.trim();
-      const idInput = document.getElementById('student-id').value.replace(/\D/g, '');
-      state.studentName = nameInput || 'طالب';
-      state.nationalId = idInput || '30101012400142';
-      const lastTwo = state.nationalId.slice(-2).padStart(2, '0');
-      const numSuffix = parseInt(lastTwo, 10) || 42;
-      state.suffix = lastTwo;
-      state.numSuffix = numSuffix;
-
-      const sc = getScenario();
-      state.val1 = sc.getVal1(numSuffix);
-      state.updatedVal1 = sc.getUpdatedVal1(numSuffix);
-    }
-
-    function getTargetTableName() {
-      return `${getScenario().tablePrefix}_${state.suffix}`;
-    }
-
-    // ===== Render Personalized Tasks =====
-    function renderTasks() {
-      const sc = getScenario();
-      const tbl = getTargetTableName();
-      document.getElementById('target-table-badge').textContent = tbl;
-      document.getElementById('scenario-badge').textContent = sc.label;
-
-      const tasks = [
-        { id: 1, title: '1. إنشاء الجدول (CREATE TABLE)', desc: sc.schemaDesc(tbl) },
-        { id: 2, title: '2. إدخال البيانات (INSERT)', desc: sc.insertDesc(state.val1, sc.val2, sc.val3) },
-        { id: 3, title: '3. تعديل صف محدد (UPDATE)', desc: sc.updateDesc(state.updatedVal1) },
-        { id: 4, title: '4. حذف صف محدد (DELETE)', desc: sc.deleteDesc() },
-        { id: 5, title: '5. الاستعلام والترتيب (SELECT)', desc: sc.selectDesc(tbl) }
-      ];
-
-      const container = document.getElementById('tasks-list');
-      container.innerHTML = tasks.map(t => `
-        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 ${t.id === 5 ? 'md:col-span-2' : ''}">
-          <div class="font-bold text-slate-800 mb-1">${t.title}</div>
-          <p class="text-slate-600 text-xs leading-relaxed">${t.desc}</p>
-        </div>
-      `).join('');
-    }
-
-    // ===== Render Quick Keyword Bar =====
-    function renderKeywordBar() {
-      const bar = document.getElementById('keyword-bar');
-      bar.innerHTML = '';
-      QUICK_KEYWORDS.forEach(kw => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'code-font px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 border border-slate-300 text-[11px] font-semibold transition';
-        btn.textContent = kw.trim();
-        btn.addEventListener('click', () => {
-          const editor = document.getElementById('sql-editor');
-          const start = editor.selectionStart;
-          const end = editor.selectionEnd;
-          const val = editor.value;
-          editor.value = val.slice(0, start) + kw + val.slice(end);
-          editor.focus();
-          editor.selectionStart = editor.selectionEnd = start + kw.length;
-        });
-        bar.appendChild(btn);
-      });
-    }
-
-    // ===== Initialize sql.js Engine =====
+    // ===== Initialize sql.js =====
     async function initEngine() {
       const statusEl = document.getElementById('engine-status');
       try {
-        if (typeof initSqlJs !== 'function') {
-          throw new Error('تعذر تحميل مكتبة sql.js من الشبكة');
-        }
+        if (typeof initSqlJs !== 'function') throw new Error('Network error');
         state.SQL = await initSqlJs({
           locateFile: file => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/${file}`
         });
@@ -520,71 +396,142 @@
       }
     }
 
-    // ===== Reset Database =====
-    function resetDatabase(silent = false) {
+    function resetDatabase() {
       if (!state.SQL) return;
       if (state.db) {
         try { state.db.close(); } catch (e) {}
       }
       state.db = new state.SQL.Database();
-      if (!silent) {
-        document.getElementById('error-box').classList.add('hidden');
-        document.getElementById('results-container').innerHTML = `
-          <div class="text-xs text-slate-500 py-6 text-center bg-slate-50 rounded-lg border border-dashed border-slate-300">
-            تمت إعادة ضبط قاعدة البيانات بنجاح. يمكنك تنفيذ أوامرك من جديد.
-          </div>`;
-        showToast('تمت إعادة ضبط قاعدة البيانات', 'info');
+    }
+
+    // ===== Render Quick Keyword Bar =====
+    function renderKeywordBar() {
+      const bar = document.getElementById('keyword-bar');
+      bar.innerHTML = '';
+      QUICK_KEYWORDS.forEach(kw => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-font px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 border border-slate-300 text-[11px] font-semibold transition';
+        btn.textContent = kw.trim();
+        btn.addEventListener('click', () => {
+          const editor = document.getElementById('sql-editor');
+          if (editor.disabled) return;
+          const start = editor.selectionStart;
+          const end = editor.selectionEnd;
+          const val = editor.value;
+          editor.value = val.slice(0, start) + kw + val.slice(end);
+          editor.focus();
+          editor.selectionStart = editor.selectionEnd = start + kw.length;
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    // ===== Render Current Step Question =====
+    function renderCurrentQuestion() {
+      const sc = getScenario();
+      const tbl = getTargetTableName();
+      const step = state.currentStep;
+
+      const stepMeta = [
+        { title: 'السؤال 1: إنشاء الجدول (CREATE TABLE)', desc: sc.schemaDesc(tbl) },
+        { title: 'السؤال 2: إدخال البيانات (INSERT)', desc: sc.insertDesc(state.val1, sc.val2, sc.val3, tbl) },
+        { title: 'السؤال 3: تعديل صف محدد (UPDATE)', desc: sc.updateDesc(state.updatedVal1) },
+        { title: 'السؤال 4: حذف صف محدد (DELETE)', desc: sc.deleteDesc() },
+        { title: 'السؤال 5: الاستعلام والترتيب (SELECT)', desc: sc.selectDesc(tbl) }
+      ][step];
+
+      document.getElementById('step-counter').textContent = `السؤال ${step + 1} من 5`;
+      document.getElementById('progress-bar').style.width = `${((step + 1) / 5) * 100}%`;
+      document.getElementById('target-table-badge').textContent = tbl;
+      document.getElementById('scenario-badge').textContent = sc.label;
+      document.getElementById('question-title').textContent = stepMeta.title;
+      document.getElementById('question-desc').innerHTML = stepMeta.desc;
+      const schemaBar = document.getElementById('schema-ref-bar');
+      if (step >= 1) {
+        schemaBar.classList.remove('hidden');
+        document.getElementById('ref-table-name').textContent = tbl;
+        document.getElementById('ref-cols-list').textContent = sc.cols.join(', ');
+      } else {
+        schemaBar.classList.add('hidden');
+      }
+      document.getElementById('sql-editor').value = state.stepCodes[step] || '';
+      document.getElementById('next-btn-label').textContent =
+        step === 4 ? 'إنهاء الاختبار وإرسال النتيجة ✓' : 'اعتماد والانتقال للسؤال التالي ⬅';
+
+      document.getElementById('error-box').classList.add('hidden');
+      document.getElementById('exec-meta').textContent = 'اضغط «تشغيل وتجربة الأمر» لمعاينة النتيجة';
+      document.getElementById('results-container').innerHTML = `
+        <div class="text-xs text-slate-500 py-5 text-center bg-slate-50 rounded-lg border border-dashed border-slate-300">
+          ستظهر هنا نتيجة تنفيذ الأمر أو أي رسالة خطأ لتصحيحها قبل الانتقال.
+        </div>`;
+    }
+
+    // ===== Replay Steps 0..stepIndex-1 then Run Current Step =====
+    function executeUpToStep(stepIndex, currentCode) {
+      if (!state.db) {
+        showToast('محرك SQL ما زال قيد التحميل...', 'warn');
+        return { ok: false, results: [], error: 'المحرك غير جاهز' };
+      }
+      resetDatabase();
+      // Replay prior steps silently so table state is clean and consistent
+      for (let i = 0; i < stepIndex; i++) {
+        const prevCode = (state.stepCodes[i] || '').trim();
+        if (prevCode) {
+          try {
+            state.db.exec(prevCode);
+          } catch (e) {
+            // Prior step had an error; continue to attempt current step
+          }
+        }
+      }
+      try {
+        const results = state.db.exec(currentCode);
+        return { ok: true, results };
+      } catch (err) {
+        return { ok: false, results: [], error: err.message };
       }
     }
 
-    // ===== Run SQL Statements =====
-    function runSQL() {
-      if (!state.db) {
-        showToast('محرك SQL ما زال قيد التحميل...', 'warn');
-        return false;
-      }
+    function runCurrentStep() {
       const code = document.getElementById('sql-editor').value.trim();
       const errBox = document.getElementById('error-box');
       const resBox = document.getElementById('results-container');
       const metaEl = document.getElementById('exec-meta');
 
       errBox.classList.add('hidden');
-      errBox.textContent = '';
-
       if (!code) {
-        showToast('اكتب أوامر SQL أولاً', 'warn');
+        showToast('اكتب أمر SQL لهذه الخطوة أولاً', 'warn');
         return false;
       }
 
-      resetDatabase(true);
-
       const startTime = performance.now();
-      try {
-        const results = state.db.exec(code);
-        const elapsedMs = (performance.now() - startTime).toFixed(1);
-        metaEl.textContent = `تم التنفيذ بنجاح في ${elapsedMs} مللي ثانية`;
+      const execOut = executeUpToStep(state.currentStep, code);
+      const elapsedMs = (performance.now() - startTime).toFixed(1);
 
-        if (!results || results.length === 0) {
-          resBox.innerHTML = `
-            <div class="p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-semibold">
-              ✓ تم تنفيذ الأوامر بنجاح (لا توجد مخرجات SELECT لعرضها بعد).
-            </div>`;
-          state.lastSelectRows = [];
-        } else {
-          state.lastSelectRows = results[results.length - 1].values || [];
-          resBox.innerHTML = results.map((res, idx) => renderResultTable(res, idx + 1)).join('');
-        }
-        return true;
-      } catch (err) {
+      if (!execOut.ok) {
         metaEl.textContent = 'فشل التنفيذ — راجع رسالة الخطأ';
-        errBox.textContent = `SQL Error: ${err.message}`;
+        errBox.textContent = `SQL Error: ${execOut.error}`;
         errBox.classList.remove('hidden');
         resBox.innerHTML = `
           <div class="text-xs text-rose-700 py-4 text-center bg-rose-50/50 rounded-lg border border-dashed border-rose-200">
-            توقف التنفيذ بسبب خطأ في صياغة SQL أو انتهاك أحد القيود (Constraints).
+            توقف التنفيذ بسبب خطأ في الصياغة أو انتهاك أحد القيود.
           </div>`;
         return false;
       }
+
+      metaEl.textContent = `تم التنفيذ بنجاح في ${elapsedMs} مللي ثانية`;
+      if (!execOut.results || execOut.results.length === 0) {
+        resBox.innerHTML = `
+          <div class="p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-semibold">
+            ✓ تم تنفيذ الأمر بنجاح.
+          </div>`;
+        state.lastSelectRows = [];
+      } else {
+        state.lastSelectRows = execOut.results[execOut.results.length - 1].values || [];
+        resBox.innerHTML = execOut.results.map((res, idx) => renderResultTable(res, idx + 1)).join('');
+      }
+      return true;
     }
 
     function renderResultTable(res, idx) {
@@ -594,8 +541,8 @@
         return `<tr class="hover:bg-slate-50">${cells}</tr>`;
       }).join('');
       return `
-        <div class="mb-3 border border-slate-200 rounded-xl overflow-hidden">
-          <div class="bg-slate-800 text-white text-[11px] px-3 py-1.5 font-semibold">نتيجة الاستعلام #${idx} (${res.values.length} صف)</div>
+        <div class="mb-2 border border-slate-200 rounded-xl overflow-hidden">
+          <div class="bg-slate-800 text-white text-[11px] px-3 py-1.5 font-semibold">الجدول الناتج (${res.values.length} صف)</div>
           <div class="overflow-x-auto">
             <table class="w-full text-xs code-font">
               <thead><tr>${headers}</tr></thead>
@@ -609,110 +556,142 @@
       return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
-    // ===== Auto-Grader (Out of 10, Dynamic per Scenario) =====
-    function gradeSubmission() {
-      computeStudentParams();
-      renderTasks();
+    // ===== Evaluate Individual Step (2 pts each, total 10) =====
+    function evaluateStep(stepIndex) {
       const sc = getScenario();
-      const ok = runSQL();
       const tbl = getTargetTableName();
-      const checks = [];
-      let total = 0;
+      const code = (state.stepCodes[stepIndex] || '').trim();
+      const codeUpper = code.toUpperCase();
 
-      if (!ok || !state.db) {
-        checks.push({ label: 'تنفيذ الكود بدون أخطاء', pts: 0, max: 10, pass: false, note: 'صحح خطأ SQL أولاً لتقييم المهام' });
-        displayGrading(0, checks);
-        return;
+      if (!code) {
+        return { label: `السؤال ${stepIndex + 1}`, pts: 0, max: 2, pass: false, note: 'لم يتم كتابة أمر لهذا السؤال' };
       }
 
-      const codeUpper = document.getElementById('sql-editor').value.toUpperCase();
-
-      // Check 1: Table exists + schema columns + CHECK constraint
-      let tableExists = false;
-      let createSql = '';
-      try {
-        const meta = state.db.exec(`SELECT sql FROM sqlite_master WHERE type='table' AND name='${tbl}';`);
-        if (meta.length > 0 && meta[0].values.length > 0) {
-          tableExists = true;
-          createSql = (meta[0].values[0][0] || '').toUpperCase();
-        }
-      } catch (e) {}
-
-      if (tableExists) {
-        const hasPk = createSql.includes('PRIMARY KEY');
-        const hasCheck = createSql.includes('CHECK');
-        const pts = (hasPk && hasCheck) ? 2 : 1;
-        total += pts;
-        checks.push({
-          label: `إنشاء جدول ${tbl} بالقيود`,
-          pts, max: 2, pass: pts === 2,
-          note: pts === 2 ? 'ممتاز: الجدول والقيود (PK & CHECK) مكتملة' : 'الجدول موجود لكن ينقصه قيد PRIMARY KEY أو CHECK'
-        });
-      } else {
-        checks.push({ label: `إنشاء جدول ${tbl}`, pts: 0, max: 2, pass: false, note: `لم يتم العثور على جدول باسم ${tbl}` });
+      const execOut = executeUpToStep(stepIndex, code);
+      if (!execOut.ok) {
+        return { label: `السؤال ${stepIndex + 1}`, pts: 0, max: 2, pass: false, note: `خطأ في التنفيذ: ${execOut.error}` };
       }
 
-      // Check 2: Rows & UPDATE/DELETE state
-      if (tableExists) {
+      if (stepIndex === 0) {
         try {
-          const colsJoined = sc.cols.join(', ');
-          const rowsRes = state.db.exec(`SELECT ${colsJoined} FROM ${tbl} ORDER BY id ASC;`);
-          const rows = rowsRes.length > 0 ? rowsRes[0].values : [];
-
-          const row1 = rows.find(r => Number(r[0]) === 1);
-          const row2 = rows.find(r => Number(r[0]) === 2);
-          const row3 = rows.find(r => Number(r[0]) === 3);
-
-          // INSERT check (2 pts)
-          if (row1 && row2) {
-            total += 2;
-            checks.push({ label: 'إدخال البيانات (INSERT)', pts: 2, max: 2, pass: true, note: 'تم إدخال الصفوف المطلوبة بشكل سليم' });
-          } else {
-            checks.push({ label: 'إدخال البيانات (INSERT)', pts: 0, max: 2, pass: false, note: 'تأكد من وجود الصفوف id=1 و id=2' });
+          const meta = state.db.exec(`SELECT sql FROM sqlite_master WHERE type='table' AND name='${tbl}';`);
+          if (meta.length > 0 && meta[0].values.length > 0) {
+            const sqlDef = (meta[0].values[0][0] || '').toUpperCase();
+            const pts = (sqlDef.includes('PRIMARY KEY') && sqlDef.includes('CHECK')) ? 2 : 1;
+            return {
+              label: '1. إنشاء الجدول (CREATE TABLE)',
+              pts, max: 2, pass: pts === 2,
+              note: pts === 2 ? 'تم إنشاء الجدول بالقيود المطلوبة' : 'الجدول موجود لكن ينقصه قيد PRIMARY KEY أو CHECK'
+            };
           }
+        } catch (e) {}
+        return { label: '1. إنشاء الجدول (CREATE TABLE)', pts: 0, max: 2, pass: false, note: `لم يُنشأ جدول باسم ${tbl}` };
+      }
 
-          // UPDATE check (2 pts)
-          if (row1 && Number(row1[2]) === state.updatedVal1 && codeUpper.includes('UPDATE') && codeUpper.includes('WHERE')) {
-            total += 2;
-            checks.push({ label: `تعديل ${sc.metricCol} إلى ${state.updatedVal1} (UPDATE)`, pts: 2, max: 2, pass: true, note: 'تم التحديث بشرط WHERE بنجاح' });
-          } else {
-            checks.push({ label: `تعديل ${sc.metricCol} إلى ${state.updatedVal1} (UPDATE)`, pts: 0, max: 2, pass: false, note: `قيمة ${sc.metricCol} للصف id=1 يجب أن تكون ${state.updatedVal1}` });
-          }
-
-          // DELETE check (2 pts)
-          if (!row3 && rows.length === 2 && codeUpper.includes('DELETE') && codeUpper.includes('WHERE')) {
-            total += 2;
-            checks.push({ label: 'حذف الصف id=3 (DELETE)', pts: 2, max: 2, pass: true, note: 'تم حذف الصف المحدد وبقي صفّان' });
-          } else {
-            checks.push({ label: 'حذف الصف id=3 (DELETE)', pts: 0, max: 2, pass: false, note: 'تأكد من حذف الصف id=3 فقط بشرط WHERE' });
-          }
-
-          // SELECT + ORDER BY DESC check (2 pts)
-          const hasSelect = codeUpper.includes('SELECT') && codeUpper.includes('ORDER BY') && codeUpper.includes('DESC');
-          const sortedOk = state.lastSelectRows.length === 2 && Number(state.lastSelectRows[0][2]) >= Number(state.lastSelectRows[1][2]);
-          if (hasSelect && sortedOk) {
-            total += 2;
-            checks.push({ label: 'استعلام SELECT والترتيب التنازلي', pts: 2, max: 2, pass: true, note: 'النتيجة مرتبة تنازلياً بنجاح' });
-          } else {
-            checks.push({ label: 'استعلام SELECT والترتيب التنازلي', pts: 0, max: 2, pass: false, note: `اختم الكود بجملة SELECT ... ORDER BY ${sc.metricCol} DESC;` });
-          }
+      if (stepIndex === 1) {
+        try {
+          const res = state.db.exec(`SELECT id FROM ${tbl};`);
+          const count = res.length > 0 ? res[0].values.length : 0;
+          const pass = count >= 3 && codeUpper.includes('INSERT');
+          return {
+            label: '2. إدخال البيانات (INSERT)',
+            pts: pass ? 2 : 0, max: 2, pass,
+            note: pass ? 'تم إدخال الصفوف الثلاثة بنجاح' : 'تأكد من إدخال 3 صفوف في الجدول'
+          };
         } catch (e) {
-          checks.push({ label: 'فحص الأعمدة والبيانات', pts: 0, max: 8, pass: false, note: `تأكد من تطابق أسماء الأعمدة: ${sc.cols.join(', ')}` });
+          return { label: '2. إدخال البيانات (INSERT)', pts: 0, max: 2, pass: false, note: 'تعذر قراءة الصفوف المدخلة' };
         }
       }
 
-      displayGrading(total, checks);
+      if (stepIndex === 2) {
+        try {
+          const res = state.db.exec(`SELECT ${sc.metricCol} FROM ${tbl} WHERE id = 1;`);
+          const val = res.length > 0 && res[0].values.length > 0 ? Number(res[0].values[0][0]) : null;
+          const pass = val === state.updatedVal1 && codeUpper.includes('UPDATE') && codeUpper.includes('WHERE');
+          return {
+            label: '3. تعديل صف محدد (UPDATE)',
+            pts: pass ? 2 : 0, max: 2, pass,
+            note: pass ? `تم تعديل ${sc.metricCol} إلى ${state.updatedVal1}` : `يجب تعديل الصف id=1 إلى ${state.updatedVal1} بشرط WHERE`
+          };
+        } catch (e) {
+          return { label: '3. تعديل صف محدد (UPDATE)', pts: 0, max: 2, pass: false, note: 'فشل التحقق من التعديل' };
+        }
+      }
+
+      if (stepIndex === 3) {
+        try {
+          const res = state.db.exec(`SELECT id FROM ${tbl};`);
+          const ids = res.length > 0 ? res[0].values.map(r => Number(r[0])) : [];
+          const pass = !ids.includes(3) && ids.length === 2 && codeUpper.includes('DELETE') && codeUpper.includes('WHERE');
+          return {
+            label: '4. حذف صف محدد (DELETE)',
+            pts: pass ? 2 : 0, max: 2, pass,
+            note: pass ? 'تم حذف الصف id=3 فقط بنجاح' : 'تأكد من حذف الصف id=3 فقط بشرط WHERE'
+          };
+        } catch (e) {
+          return { label: '4. حذف صف محدد (DELETE)', pts: 0, max: 2, pass: false, note: 'فشل التحقق من الحذف' };
+        }
+      }
+
+      if (stepIndex === 4) {
+        const rows = execOut.results.length > 0 ? execOut.results[execOut.results.length - 1].values : [];
+        const hasOrder = codeUpper.includes('SELECT') && codeUpper.includes('ORDER BY') && codeUpper.includes('DESC');
+        const sortedOk = rows.length === 2 && Number(rows[0][2]) >= Number(rows[1][2]);
+        const pass = hasOrder && sortedOk;
+        return {
+          label: '5. الاستعلام والترتيب (SELECT)',
+          pts: pass ? 2 : 0, max: 2, pass,
+          note: pass ? 'استعلام SELECT والترتيب التنازلي صحيح' : `استخدم SELECT * FROM ${tbl} ORDER BY ${sc.metricCol} DESC;`
+        };
+      }
+      return { label: `السؤال ${stepIndex + 1}`, pts: 0, max: 2, pass: false, note: '' };
     }
 
-    function displayGrading(total, checks) {
-      state.score = total;
-      state.lastGradingDetails = checks;
-      document.getElementById('live-score-badge').textContent = `${total} / 10`;
+    // ===== Finish Exam & Send Result =====
+    async function finishExam(timedOut = false) {
+      if (state.examFinished) return;
+      state.examFinished = true;
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
 
-      const breakdown = document.getElementById('grading-breakdown');
-      const itemsEl = document.getElementById('grading-items');
-      breakdown.classList.remove('hidden');
-      itemsEl.innerHTML = checks.map(c => `
+      // Save current editor code if not saved yet
+      const editorEl = document.getElementById('sql-editor');
+      if (editorEl && !state.stepResults[state.currentStep]) {
+        state.stepCodes[state.currentStep] = editorEl.value.trim();
+        state.stepResults[state.currentStep] = evaluateStep(state.currentStep);
+      }
+
+      // Fill any unreached steps as 0
+      for (let i = 0; i < 5; i++) {
+        if (!state.stepResults[i]) {
+          state.stepResults[i] = {
+            label: `السؤال ${i + 1}`,
+            pts: 0, max: 2, pass: false,
+            note: timedOut ? 'انتهى الوقت قبل الوصول لهذا السؤال' : 'لم يُحل'
+          };
+        }
+      }
+
+      state.score = state.stepResults.reduce((sum, r) => sum + r.pts, 0);
+
+      // Switch to result screen
+      document.getElementById('screen-exam').classList.add('hidden');
+      document.getElementById('screen-result').classList.remove('hidden');
+
+      document.getElementById('final-score').textContent = `${state.score} / 10`;
+      document.getElementById('rep-name').textContent = state.studentName;
+      document.getElementById('rep-id').textContent = state.nationalId;
+      document.getElementById('rep-group').textContent = `المجموعة ${state.group}`;
+      document.getElementById('rep-meta').textContent = `${formatTime(state.elapsedSeconds)} / ${state.tabSwitches}`;
+      document.getElementById('rep-code').textContent = state.stepCodes.map((c, i) => `-- السؤال ${i + 1}\n${c || '-- فارغ'}`).join('\n\n');
+
+      if (timedOut) {
+        document.getElementById('submission-subtext').textContent = 'انتهى وقت الامتحان (30 دقيقة) وتم إرسال درجتك وإجاباتك للدكتور.';
+      }
+
+      document.getElementById('grading-items').innerHTML = state.stepResults.map(c => `
         <div class="p-2.5 rounded-lg border ${c.pass ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
           <div class="flex items-center justify-between font-bold">
             <span>${c.pass ? '✓' : '✗'} ${c.label}</span>
@@ -722,28 +701,28 @@
         </div>
       `).join('');
 
-      showToast(`تم التصحيح: حصلت على ${total} من 10`, total >= 8 ? 'success' : 'warn');
-    }
-
-    // ===== Report Generation & Tab Switching =====
-    function switchTab(tabId) {
-      ['view-lab', 'view-report', 'view-instructor'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
-      });
-      ['nav-lab', 'nav-report', 'nav-instructor'].forEach(id => {
-        const btn = document.getElementById(id);
-        btn.classList.remove('tab-active');
-        btn.classList.add('text-slate-300');
-      });
-
-      document.getElementById(`view-${tabId}`).classList.remove('hidden');
-      const activeBtn = document.getElementById(`nav-${tabId}`);
-      activeBtn.classList.add('tab-active');
-      activeBtn.classList.remove('text-slate-300');
-
-      if (tabId === 'report') {
-        populateReport();
+      // Auto-send to Google Sheets if webhookUrl is configured
+      if (state.webhookUrl) {
+        try {
+          await fetch(state.webhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              nationalId: state.nationalId,
+              studentName: state.studentName,
+              group: state.group,
+              scenario: getScenario().label,
+              score: state.score,
+              tabSwitches: state.tabSwitches,
+              pasteAttempts: state.pasteAttempts,
+              elapsed: formatTime(state.elapsedSeconds),
+              sqlCode: state.stepCodes.join('\n')
+            })
+          });
+        } catch (e) {}
       }
+      showToast('تم إنهاء الاختبار واعتماد النتيجة', 'success');
     }
 
     function formatTime(sec) {
@@ -752,136 +731,128 @@
       return `${m}:${s}`;
     }
 
-    function populateReport() {
-      computeStudentParams();
-      const sc = getScenario();
-      document.getElementById('rep-scenario').textContent = sc.label;
-      document.getElementById('report-score').textContent = `${state.score} / 10`;
-      document.getElementById('rep-name').textContent = state.studentName;
-      document.getElementById('rep-id').textContent = state.nationalId;
-      document.getElementById('rep-switches').textContent = state.tabSwitches;
-      document.getElementById('rep-time').textContent = formatTime(state.elapsedSeconds);
-      document.getElementById('rep-code').textContent = document.getElementById('sql-editor').value.trim() || '-- لم يتم كتابة كود بعد';
-    }
-
-    function buildReportText() {
-      const sc = getScenario();
-      return [
-        '=== تقرير تكليف SQL ===',
-        `النموذج: ${sc.label}`,
-        `اسم الطالب رباعي: ${state.studentName}`,
-        `الرقم القومي: ${state.nationalId}`,
-        `الدرجة: ${state.score} / 10`,
-        `مرات مغادرة الصفحة: ${state.tabSwitches}`,
-        `محاولات اللصق الممنوعة: ${state.pasteAttempts}`,
-        `الوقت المستغرق: ${formatTime(state.elapsedSeconds)}`,
-        '--- الكود ---',
-        document.getElementById('sql-editor').value.trim()
-      ].join('\n');
-    }
-
-    // ===== Timer & Anti-AI Listeners =====
     function startTimer() {
       if (state.timerInterval) clearInterval(state.timerInterval);
       state.timerInterval = setInterval(() => {
         state.elapsedSeconds++;
-        if (state.secondsLeft > 0) {
-          state.secondsLeft--;
-        }
+        if (state.secondsLeft > 0) state.secondsLeft--;
         const badge = document.getElementById('timer-badge');
         badge.textContent = formatTime(state.secondsLeft);
         if (state.secondsLeft <= 120) {
           badge.classList.remove('text-emerald-300');
           badge.classList.add('text-rose-400');
         }
+        if (state.secondsLeft === 0) {
+          finishExam(true);
+        }
       }, 1000);
     }
 
-    function setupAntiAI() {
-      const editor = document.getElementById('sql-editor');
-      editor.addEventListener('paste', (e) => {
+    function buildReportText() {
+      return [
+        '=== تقرير تكليف SQL ===',
+        `الاسم رباعي: ${state.studentName}`,
+        `الرقم القومي: ${state.nationalId}`,
+        `المجموعة: ${state.group}`,
+        `النموذج: ${getScenario().label}`,
+        `الدرجة: ${state.score} / 10`,
+        `مرات مغادرة الصفحة: ${state.tabSwitches}`,
+        `الوقت المستغرق: ${formatTime(state.elapsedSeconds)}`,
+        '--- الأكواد ---',
+        state.stepCodes.map((c, i) => `-- السؤال ${i + 1}\n${c || '-- فارغ'}`).join('\n')
+      ].join('\n');
+    }
+
+    // ===== Wire Up Events =====
+    window.addEventListener('DOMContentLoaded', () => {
+      initEngine();
+      renderKeywordBar();
+
+      // Group selection buttons
+      document.querySelectorAll('.group-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.group = btn.dataset.group;
+          document.querySelectorAll('.group-btn').forEach(b => {
+            b.className = 'group-btn py-2.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-400 font-bold text-sm transition';
+          });
+          btn.className = 'group-btn py-2.5 rounded-xl border-2 border-slate-900 bg-slate-900 text-white font-bold text-sm transition';
+        });
+      });
+
+      // Start Exam Button
+      document.getElementById('start-exam-btn').addEventListener('click', () => {
+        const rawName = document.getElementById('student-name').value.trim();
+        const words = rawName.split(/\s+/).filter(Boolean);
+        const rawId = document.getElementById('student-id').value.replace(/\D/g, '');
+
+        if (words.length < 4) {
+          showToast('يرجى كتابة اسمك رباعياً باللغة العربية أولاً', 'warn');
+          return;
+        }
+        if (rawId.length < 14) {
+          showToast('يرجى إدخال الرقم القومي كاملاً (14 رقماً)', 'warn');
+          return;
+        }
+
+        state.studentName = rawName;
+        state.nationalId = rawId;
+        state.suffix = rawId.slice(-2).padStart(2, '0');
+        const numSuffix = parseInt(state.suffix, 10) || 42;
+        const sc = getScenario();
+        state.val1 = sc.getVal1(numSuffix);
+        state.updatedVal1 = sc.getUpdatedVal1(numSuffix);
+        state.examStarted = true;
+
+        document.getElementById('exam-student-badge').textContent = `${state.studentName} — مجموعة ${state.group}`;
+        document.getElementById('screen-intro').classList.add('hidden');
+        document.getElementById('screen-exam').classList.remove('hidden');
+
+        renderCurrentQuestion();
+        startTimer();
+      });
+
+      // Anti-AI: Paste disabled & Tab tracking
+      document.getElementById('sql-editor').addEventListener('paste', (e) => {
         e.preventDefault();
         state.pasteAttempts++;
-        showToast('تم تعطيل اللصق! اكتب أوامر SQL بيدك لقياس فهمك.', 'warn');
+        showToast('تم تعطيل اللصق! اكتب أوامر SQL بيدك.', 'warn');
       });
 
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
+        if (document.hidden && state.examStarted && !state.examFinished) {
           state.tabSwitches++;
           document.getElementById('tab-switch-count').textContent = state.tabSwitches;
         }
       });
-    }
 
-    // ===== Wire Up All Controls =====
-    window.addEventListener('DOMContentLoaded', () => {
-      try {
-        const savedWebhook = localStorage.getItem('sql_lab_webhook');
-        if (savedWebhook) {
-          state.webhookUrl = savedWebhook;
-          document.getElementById('webhook-url').value = savedWebhook;
-        }
-      } catch (e) {}
+      // Run current step
+      document.getElementById('run-sql-btn').addEventListener('click', runCurrentStep);
 
-      computeStudentParams();
-      renderTasks();
-      renderKeywordBar();
-      setupAntiAI();
-      startTimer();
-      initEngine();
-
-      // Nav tabs
-      document.getElementById('nav-lab').addEventListener('click', () => switchTab('lab'));
-      document.getElementById('nav-report').addEventListener('click', () => switchTab('report'));
-      document.getElementById('nav-instructor').addEventListener('click', () => switchTab('instructor'));
-
-      // Identity update & Arabic 4-part name check
-      document.getElementById('apply-identity-btn').addEventListener('click', () => {
-        const rawName = document.getElementById('student-name').value.trim();
-        const words = rawName.split(/\s+/).filter(Boolean);
-        const rawId = document.getElementById('student-id').value.replace(/\D/g, '');
-        if (words.length < 4) {
-          showToast('يرجى إدخال اسم الطالب رباعياً باللغة العربية', 'warn');
-        } else if (rawId.length < 14) {
-          showToast('تنبيه: الرقم القومي عادةً 14 رقماً (تم التحديث بآخر رقمين)', 'info');
-        } else {
-          showToast(`تم تخصيص المهام للجدول ${getTargetTableName()}`, 'success');
-        }
-        computeStudentParams();
-        renderTasks();
-      });
-
-      // Randomize Scenario Button
-      document.getElementById('randomize-task-btn').addEventListener('click', () => {
-        const prev = state.scenarioIndex;
-        let next = Math.floor(Math.random() * ASSIGNMENT_BANK.length);
-        if (ASSIGNMENT_BANK.length > 1 && next === prev) {
-          next = (prev + 1) % ASSIGNMENT_BANK.length;
-        }
-        state.scenarioIndex = next;
-        computeStudentParams();
-        renderTasks();
-        resetDatabase(true);
-        document.getElementById('grading-breakdown').classList.add('hidden');
-        state.score = 0;
-        document.getElementById('live-score-badge').textContent = '0 / 10';
-        showToast(`تم تغيير السؤال إلى: ${getScenario().label}`, 'info');
-      });
-
-      // Editor & DB actions
-      document.getElementById('run-sql-btn').addEventListener('click', runSQL);
-      document.getElementById('grade-btn').addEventListener('click', gradeSubmission);
-      document.getElementById('finish-btn').addEventListener('click', () => {
-        gradeSubmission();
-        switchTab('report');
-      });
-      document.getElementById('reset-db-btn').addEventListener('click', () => resetDatabase(false));
+      // Clear editor
       document.getElementById('clear-editor-btn').addEventListener('click', () => {
         document.getElementById('sql-editor').value = '';
-        showToast('تم مسح المحرر', 'info');
       });
 
-      // Report actions
+      // Next Step / Finish Exam
+      document.getElementById('next-step-btn').addEventListener('click', () => {
+        const code = document.getElementById('sql-editor').value.trim();
+        if (!code) {
+          showToast('اكتب الأمر أولاً قبل الانتقال', 'warn');
+          return;
+        }
+        state.stepCodes[state.currentStep] = code;
+        state.stepResults[state.currentStep] = evaluateStep(state.currentStep);
+
+        if (state.currentStep < 4) {
+          state.currentStep++;
+          renderCurrentQuestion();
+          showToast(`تم حفظ إجابة السؤال ${state.currentStep} والانتقال للتالي`, 'info');
+        } else {
+          finishExam(false);
+        }
+      });
+
+      // Copy & Download fallback on result screen
       document.getElementById('copy-report-btn').addEventListener('click', async () => {
         const text = buildReportText();
         try {
@@ -897,7 +868,7 @@
           }
           showToast('تم نسخ التقرير بنجاح', 'success');
         } catch (e) {
-          showToast('تعذر النسخ التلقائي — يمكنك تحميل التقرير كملف', 'warn');
+          showToast('تعذر النسخ — يمكنك تحميل الملف', 'warn');
         }
       });
 
@@ -909,76 +880,6 @@
         a.download = `SQL_Report_${state.nationalId}.txt`;
         a.click();
         URL.revokeObjectURL(url);
-      });
-
-      document.getElementById('send-sheets-btn').addEventListener('click', async () => {
-        if (!state.webhookUrl) {
-          showToast('لم يتم ضبط رابط Google Apps Script في لوحة المحاضر بعد', 'warn');
-          return;
-        }
-        try {
-          await fetch(state.webhookUrl, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              nationalId: state.nationalId,
-              studentName: state.studentName,
-              scenario: getScenario().label,
-              score: state.score,
-              tabSwitches: state.tabSwitches,
-              elapsed: formatTime(state.elapsedSeconds),
-              sqlCode: document.getElementById('sql-editor').value.trim()
-            })
-          });
-          showToast('تم إرسال البيانات إلى Google Sheets بنجاح', 'success');
-        } catch (err) {
-          showToast('تعذر الإرسال للشبكة — استخدم النسخ أو التحميل كبديل', 'error');
-        }
-      });
-
-      // Instructor actions
-      document.getElementById('save-webhook-btn').addEventListener('click', () => {
-        const url = document.getElementById('webhook-url').value.trim();
-        state.webhookUrl = url;
-        try { localStorage.setItem('sql_lab_webhook', url); } catch (e) {}
-        showToast(url ? 'تم حفظ رابط Google Sheets' : 'تم مسح الرابط', 'success');
-      });
-
-      document.getElementById('reset-timer-btn').addEventListener('click', () => {
-        state.secondsLeft = 15 * 60;
-        state.elapsedSeconds = 0;
-        document.getElementById('timer-badge').textContent = '15:00';
-        document.getElementById('timer-badge').className = 'px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 font-mono font-bold text-emerald-300';
-        showToast('تمت إعادة ضبط المؤقت', 'info');
-      });
-
-      document.getElementById('load-sample-solution-btn').addEventListener('click', () => {
-        computeStudentParams();
-        const sc = getScenario();
-        const tbl = getTargetTableName();
-        const [c0, c1, c2, c3] = sc.cols;
-        const rowsSql = sc.sampleRows(state.studentName, state.val1, sc.val2, sc.val3).join(',\n  ');
-        const colDefs = sc.id === 1
-          ? `  ${c0} INTEGER PRIMARY KEY,\n  ${c1} TEXT NOT NULL,\n  ${c2} REAL CHECK (${c2} > 0),\n  ${c3} INTEGER DEFAULT 0`
-          : sc.id === 2
-          ? `  ${c0} INTEGER PRIMARY KEY,\n  ${c1} TEXT NOT NULL,\n  ${c2} REAL CHECK (${c2} >= 0),\n  ${c3} INTEGER DEFAULT 1`
-          : sc.id === 3
-          ? `  ${c0} INTEGER PRIMARY KEY,\n  ${c1} TEXT NOT NULL,\n  ${c2} REAL CHECK (${c2} > 0),\n  ${c3} INTEGER DEFAULT 20`
-          : `  ${c0} INTEGER PRIMARY KEY,\n  ${c1} TEXT NOT NULL,\n  ${c2} INTEGER CHECK (${c2} > 0),\n  ${c3} INTEGER DEFAULT 1`;
-
-        document.getElementById('sql-editor').value = [
-          `CREATE TABLE ${tbl} (`,
-          colDefs,
-          `);`,
-          `INSERT INTO ${tbl} (${sc.cols.join(', ')}) VALUES`,
-          `  ${rowsSql};`,
-          `UPDATE ${tbl} SET ${sc.metricCol} = ${state.updatedVal1} WHERE id = 1;`,
-          `DELETE FROM ${tbl} WHERE id = 3;`,
-          `SELECT * FROM ${tbl} ORDER BY ${sc.metricCol} DESC;`
-        ].join('\n');
-        switchTab('lab');
-        gradeSubmission();
       });
     });
   </script>
